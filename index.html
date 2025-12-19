@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maré Alta Passeios - Passeios de Barco Exclusivos</title>
+    <meta name="description" content="Passeios de barco inesquecíveis. Reserve diretamente pelo WhatsApp. Experiências únicas no mar com segurança e conforto.">
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a2463;
+            --secondary: #3e78b2;
+            --accent: #f4a261;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: white;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .whatsapp-header {
+            background-color: var(--success);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-header:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        
+        /* HAMBURGER MENU */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(10, 36, 99, 0.85), rgba(10, 36, 99, 0.9)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 10rem 0 6rem;
+            margin-top: 70px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        
+        .cta-button:hover {
+            background-color: #e76f51;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 162, 97, 0.4);
+        }
+        
+        /* PASSEIOS SECTION */
+        .section-title {
+            text-align: center;
+            margin: 5rem 0 3rem;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .passeios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+        
+        .passeio-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .passeio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .passeio-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .passeio-content {
+            padding: 1.5rem;
+        }
+        
+        .passeio-content h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .passeio-features {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .passeio-features span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .passeio-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #218838;
+        }
+        
+        /* COMO FUNCIONA */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: var(--radius);
+        }
+        
+        .step-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid #eaeaea;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+        
+        /* CONTATO */
+        .contato {
+            background-color: var(--light);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .contato h2 {
+            color: var(--primary);
+        }
+        
+        .contato-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .info-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* WHATSAPP FLUTUANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--success);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(33, 136, 56, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #218838;
+        }
+        
+        /* RESPONSIVIDADE - MENU HAMBURGUER */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 8rem 0 4rem;
+                margin-top: 120px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .passeios-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 1.8rem;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+        }
+        
+        /* ESTILOS DO MENU HAMBURGUER RESPONSIVO */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                padding: 0.75rem 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                order: 1;
+            }
+            
+            .logo {
+                order: 0;
+                font-size: 1.5rem;
+            }
+            
+            .whatsapp-header {
+                order: 2;
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: var(--shadow);
+                display: none;
+                z-index: 999;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 1rem 0;
+                gap: 0;
+            }
+            
+            nav li {
+                width: 100%;
+            }
+            
+            nav a {
+                display: block;
+                padding: 1rem 1.5rem;
+                border-bottom: 1px solid #eee;
+            }
+            
+            nav a:hover {
+                background-color: var(--light);
+            }
+            
+            .hero {
+                margin-top: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0.5rem 0;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .whatsapp-header span {
+                display: none;
+            }
+            
+            .whatsapp-header {
+                padding: 0.5rem;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                justify-content: center;
+            }
+            
+            .whatsapp-header i {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Maré<span>Alta</span></a>
+                
+                <!-- Botão do menu hambúrguer -->
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#passeios">Passeios</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#faq">Dúvidas</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="https://wa.me/5521999999999?text=Olá! Gostaria de informações sobre os passeios de barco" 
+                   class="whatsapp-header" target="_blank">
+                    <i class="fab fa-whatsapp"></i> <span>Reservar</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Passeios de Barco Inesquecíveis</h1>
+            <p>Viva experiências únicas no mar com segurança, conforto e paisagens deslumbrantes. Reserve diretamente pelo WhatsApp.</p>
+            <a href="#passeios" class="cta-button">Ver Passeios Disponíveis</a>
+        </div>
+    </section>
+
+    <!-- PASSEIOS EM DESTAQUE -->
+    <section id="passeios" class="container">
+        <div class="section-title">
+            <h2>Nossos Passeios em Destaque</h2>
+            <p>Escolha a aventura perfeita para você e sua família</p>
+        </div>
+        
+        <div class="passeios-grid">
+            <!-- PASSEIO 1 -->
+            <div class="passeio-card">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                     alt="Passeio Ilha Grande" class="passeio-img">
+                <div class="passeio-content">
+                    <h3>Ilha Grande - Dia Inteiro</h3>
+                    <p>Explore as praias mais belas da Ilha Grande com paradas para banho e almoço incluso em restaurante local.</p>
+                    
+                    <div class="passeio-features">
+                        <span><i class="fas fa-clock"></i> 8 horas</span>
+                        <span><i class="fas fa-users"></i> Até 15 pessoas</span>
+                        <span><i class="fas fa-ship"></i> Barco confortável</span>
+                    </div>
+                    
+                    <div class="passeio-price">
+                        <div class="price">R$ 180<span>/pessoa</span></div>
+                        <button class="btn-whatsapp" 
+                                onclick="window.open('https://wa.me/5521999999999?text=Olá! Gostaria de reservar o passeio Ilha Grande - Dia Inteiro', '_blank')">
+                            <i class="fab fa-whatsapp"></i> Reservar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PASSEIO 2 -->
+            <div class="passeio-card">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                     alt="Passeio Mergulho" class="passeio-img">
+                <div class="passeio-content">
+                    <h3>Mergulho com Snorkel</h3>
+                    <p>Descubra a vida marinha com equipamento de snorkel incluso. Guia especializado e áreas seguras.</p>
+                    
+                    <div class="passeio-features">
+                        <span><i class="fas fa-clock"></i> 4 horas</span>
+                        <span><i class="fas fa-users"></i> Até 8 pessoas</span>
+                        <span><i class="fas fa-water"></i> Equipamento incluso</span>
+                    </div>
+                    
+                    <div class="passeio-price">
+                        <div class="price">R$ 120<span>/pessoa</span></div>
+                        <button class="btn-whatsapp" 
+                                onclick="window.open('https://wa.me/5521999999999?text=Olá! Gostaria de reservar o passeio Mergulho com Snorkel', '_blank')">
+                            <i class="fab fa-whatsapp"></i> Reservar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PASSEIO 3 -->
+            <div class="passeio-card">
+                <img src="https://cdn.pixabay.com/photo/2018/08/05/14/32/sail-3585674_1280.jpg" 
+                     alt="Passeio Pôr do Sol" class="passeio-img">
+                <div class="passeio-content">
+                    <h3>Pôr do Sol Romântico</h3>
+                    <p>Experiência perfeita para casais. Bebida de boas-vindas e cenário deslumbrante para fotos inesquecíveis.</p>
+                    
+                    <div class="passeio-features">
+                        <span><i class="fas fa-clock"></i> 2 horas</span>
+                        <span><i class="fas fa-users"></i> Até 6 pessoas</span>
+                        <span><i class="fas fa-wine-glass"></i> Bebida inclusa</span>
+                    </div>
+                    
+                    <div class="passeio-price">
+                        <div class="price">R$ 250<span>/casal</span></div>
+                        <button class="btn-whatsapp" 
+                                onclick="window.open('https://wa.me/5521999999999?text=Olá! Gostaria de reservar o passeio Pôr do Sol Romântico', '_blank')">
+                            <i class="fab fa-whatsapp"></i> Reservar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PASSEIO 4 -->
+            <div class="passeio-card">
+                <img src="https://cdn.pixabay.com/photo/2018/11/09/06/52/angler-3803883_1280.jpg" 
+                     alt="Passeio Pesca" class="passeio-img">
+                <div class="passeio-content">
+                    <h3>Pesca Esportiva</h3>
+                    <p>Para os amantes da pesca. Equipamento profissional, guia experiente e garantia de ótimos locais.</p>
+                    
+                    <div class="passeio-features">
+                        <span><i class="fas fa-clock"></i> 6 horas</span>
+                        <span><i class="fas fa-users"></i> Até 4 pessoas</span>
+                        <span><i class="fas fa-fish"></i> Equipamento top</span>
+                    </div>
+                    
+                    <div class="passeio-price">
+                        <div class="price">R$ 400<span>/grupo</span></div>
+                        <button class="btn-whatsapp" 
+                                onclick="window.open('https://wa.me/5521999999999?text=Olá! Gostaria de reservar o passeio Pesca Esportiva', '_blank')">
+                            <i class="fab fa-whatsapp"></i> Reservar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+    <!-- PASSEIO 5 -->
+            <div class="passeio-card">
+                <img src="https://s2-g1.glbimg.com/hfFcPUwyp4W4rW5WPGQlr8D1MR4=/0x0:829x545/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/m/6/yjEOtqT9eiGXM0oBUwgQ/whatsapp-image-2024-07-12-at-18.19.59.jpeg" 
+                     alt="Psasseio Compartilhado" class="passeio-img">
+                <div class="passeio-content">
+                    <h3>Psasseio Compartilhado</h3>
+                    <p>Experiência perfeita para casais. Bebida de boas-vindas e cenário deslumbrante para fotos inesquecíveis.</p>
+                    
+                    <div class="passeio-features">
+                        <span><i class="fas fa-clock"></i> 2 horas</span>
+                        <span><i class="fas fa-users"></i> Até 6 pessoas</span>
+                        <span><i class="fas fa-wine-glass"></i> Bebida inclusa</span>
+                    </div>
+                    
+                    <div class="passeio-price">
+                        <div class="price">R$ 250<span>/casal</span></div>
+                        <button class="btn-whatsapp" 
+                                onclick="window.open('https://wa.me/5521999999999?text=Olá! Gostaria de reservar o passeio compartilhado', '_blank')">
+                            <i class="fab fa-whatsapp"></i> Reservar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+    <!-- PASSEIO 6 -->
+            <div class="passeio-card">
+                <img src="https://images.pexels.com/photos/273886/pexels-photo-273886.jpeg?_gl=1*hewcur*_ga*NjQ3ODI2MzQ1LjE3NjYwMzUyMjY.*_ga_8JE65Q40S6*czE3NjYwMzgzMjIkbzIkZzEkdDE3NjYwMzgzNDgkajM0JGwwJGgw" 
+                     alt="Passeio Individual" class="passeio-img">
+                <div class="passeio-content">
+                    <h3>Passeio Individual</h3>
+                    <p>Experiência perfeita para casais. Bebida de boas-vindas e cenário deslumbrante para fotos inesquecíveis.</p>
+                    
+                    <div class="passeio-features">
+                        <span><i class="fas fa-clock"></i> 2 horas</span>
+                        <span><i class="fas fa-users"></i> Até 6 pessoas</span>
+                        <span><i class="fas fa-wine-glass"></i> Bebida inclusa</span>
+                    </div>
+                    
+                    <div class="passeio-price">
+                        <div class="price">R$ 250<span>/casal</span></div>
+                        <button class="btn-whatsapp" 
+                                onclick="window.open('https://wa.me/5521999999999?text=Olá! Gostaria de reservar o passeio Pôr do Sol Romântico', '_blank')">
+                            <i class="fab fa-whatsapp"></i> Reservar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+    
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="container">
+        <div class="section-title">
+            <h2>Como Funciona</h2>
+            <p>Reserve seu passeio em 3 passos simples</p>
+        </div>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>1. Escolha seu Passeio</h3>
+                <p>Selecione o passeio ideal para você, veja datas disponíveis e todas as informações.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>2. Reserve pelo WhatsApp</h3>
+                <p>Clique em "Reservar" e converse diretamente conosco para confirmar data e horário.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-ship"></i>
+                </div>
+                <h3>3. Aproveite o Passeio</h3>
+                <p>Compareça no local combinado e aproveite uma experiência inesquecível no mar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container">
+        <div class="section-title">
+            <h2>Dúvidas Frequentes</h2>
+            <p>Tire suas dúvidas sobre nossos passeios</p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(1)">
+                    <span>O que está incluso no passeio?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer" id="faq-1">
+                    <p>Todos os passeios incluem: capitão experiente, colete salva-vidas para todos, seguro embarcação e passageiros. Passeios específicos podem incluir equipamentos de snorkel, bebidas ou refeições conforme descrito.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(2)">
+                    <span>Qual a política de cancelamento?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer" id="faq-2">
+                    <p>Cancelamentos com 48h de antecedência: reembolso de 100%. Cancelamentos com 24h de antecedência: reembolso de 50%. Em caso de condições climáticas adversas, remarcamos a data ou oferecemos reembolso integral.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(3)">
+                    <span>Onde é o ponto de encontro?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer" id="faq-3">
+                    <p>O embarque é no Píer Central, Marina Angra - Av. do Contorno, 100. Enviaremos a localização exata via WhatsApp após a confirmação da reserva.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(4)">
+                    <span>Crianças pagam?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer" id="faq-4">
+                    <p>Crianças de 0 a 5 anos não pagam (compartilham o assento com os pais). De 6 a 12 anos pagam meia-entrada. A partir de 13 anos pagam valor integral.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <h2>Fale Conosco</h2>
+            <p>Estamos prontos para te atender e proporcionar a melhor experiência</p>
+            
+            <div class="contato-info">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>(21) 99999-9999</p>
+                        <p>Reservas e informações</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3>Horário de Atendimento</h3>
+                        <p>Segunda a Domingo</p>
+                        <p>7h às 21h</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Local de Embarque</h3>
+                        <p>Píer Central, Marina Angra</p>
+                        <p>Angra dos Reis - RJ</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="https://wa.me/5521999999999?text=Olá! Gostaria de informações sobre os passeios de barco" 
+               class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Falar no WhatsApp Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">MaréAlta</div>
+                    <p>Passeios de barco seguros e inesquecíveis. Experiências únicas no mar desde 2015.</p>
+                </div>
+                
+                <div>
+                    <h3>Links Rápidos</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#passeios" style="color: white; text-decoration: none;">Passeios</a></li>
+                        <li><a href="#como-funciona" style="color: white; text-decoration: none;">Como Funciona</a></li>
+                        <li><a href="#faq" style="color: white; text-decoration: none;">Dúvidas</a></li>
+                        <li><a href="#contato" style="color: white; text-decoration: none;">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Contato</h3>
+                    <p><i class="fab fa-whatsapp"></i> (21) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@marealta.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Angra dos Reis - RJ</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Maré Alta Passeios. Todos os direitos reservados.</p>
+                <p>CNPJ: 12.345.678/0001-90</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5521999999999?text=Olá! Gostaria de informações sobre os passeios de barco" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // FAQ Toggle
+        function toggleFaq(id) {
+            const answer = document.getElementById(`faq-${id}`);
+            const question = answer.previousElementSibling;
+            const icon = question.querySelector('i');
+            
+            answer.classList.toggle('active');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+        
+        // Smooth Scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Fechar o menu hambúrguer após clicar em um link (em dispositivos móveis)
+                    if (window.innerWidth <= 768) {
+                        toggleMenu();
+                    }
+                }
+            });
+        });
+        
+        // WhatsApp buttons com mensagem personalizada
+        document.querySelectorAll('.btn-whatsapp').forEach(button => {
+            button.addEventListener('click', function() {
+                const passeioName = this.closest('.passeio-card').querySelector('h3').textContent;
+                const message = `Olá! Gostaria de reservar o passeio: ${passeioName}`;
+                const whatsappUrl = `https://wa.me/5521999999999?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+            }
+        });
+        
+        // Menu Hambúrguer
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        function toggleMenu() {
+            mainNav.classList.toggle('active');
+            
+            // Alterar o ícone do botão
+            const icon = menuToggle.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+        
+        // Adicionar evento de clique no botão do menu
+        menuToggle.addEventListener('click', toggleMenu);
+        
+        // Fechar menu ao clicar fora dele (em dispositivos móveis)
+        document.addEventListener('click', function(event) {
+            if (window.innerWidth <= 768) {
+                const isClickInsideNav = mainNav.contains(event.target);
+                const isClickOnToggle = menuToggle.contains(event.target);
+                
+                if (!isClickInsideNav && !isClickOnToggle && mainNav.classList.contains('active')) {
+                    toggleMenu();
+                }
+            }
+        });
+        
+        // Fechar menu ao redimensionar a tela para desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && mainNav.classList.contains('active')) {
+                toggleMenu();
+            }
+        });
+    </script>
+</body>
+</html>
